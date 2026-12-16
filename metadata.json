@@ -1,0 +1,6 @@
+{
+  "name": "Whimsy Nails",
+  "description": "Artisanal custom press-on nail atelier with interactive shape, length, design, and 10-finger measurement studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
