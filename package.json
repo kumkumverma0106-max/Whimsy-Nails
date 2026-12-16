@@ -1,12 +1,17 @@
 {
-  "name": "react-example",
+  "name": "whimsy-nails",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "tsx server.ts",
     "start": "tsx server.ts",
-    "build": "vite build",
+    "build": "vite build && esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/server.mjs",
+    "start:hostinger": "node dist/server.mjs",
+    "db:push": "drizzle-kit push --config=src/db/drizzle.config.ts --force",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
