@@ -57,6 +57,11 @@ async function startServer() {
 
   const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`Whimsy Nails server listening on http://0.0.0.0:${PORT}`);
+    if (!process.env['SQL_HOST'] || !process.env['SQL_DB_NAME']) {
+      console.warn(
+        'Database env vars (SQL_HOST, SQL_DB_NAME, SQL_USER, SQL_PASSWORD) are not configured yet. API routes will return errors until connected to PostgreSQL.',
+      );
+    }
   });
 
   const shutdown = () => {
