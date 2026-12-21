@@ -30,7 +30,11 @@ async function startServer() {
 
   app.use('/api', createApiRouter());
 
-  if (process.env['NODE_ENV'] !== 'production') {
+  const isProduction =
+    process.env['NODE_ENV'] === 'production' ||
+    path.basename(__filename) === 'server.mjs';
+
+  if (!isProduction) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
