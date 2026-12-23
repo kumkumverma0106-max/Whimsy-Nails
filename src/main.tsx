@@ -28,8 +28,8 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
             alignItems: 'center',
             justifyContent: 'center',
             padding: '24px',
-            backgroundColor: '#FAF8F6',
-            color: '#241A1E',
+            backgroundColor: '#F6E3E6',
+            color: '#3E211D',
             fontFamily: 'system-ui, sans-serif',
           }}
         >
@@ -38,14 +38,14 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
               maxWidth: '480px',
               width: '100%',
               backgroundColor: '#FFFFFF',
-              border: '1px solid #E6DDD6',
+              border: '1px solid #D7B4B4',
               borderRadius: '16px',
               padding: '28px',
               textAlign: 'center',
             }}
           >
             <h1 style={{ fontSize: '22px', marginBottom: '8px' }}>Whimsy Nails couldn&apos;t load</h1>
-            <p style={{ fontSize: '14px', color: '#6A5A60', marginBottom: '16px' }}>
+            <p style={{ fontSize: '14px', color: '#6E4443', marginBottom: '16px' }}>
               {this.state.errorMessage}
             </p>
             <button
@@ -55,7 +55,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
                 padding: '10px 18px',
                 borderRadius: '10px',
                 border: 'none',
-                backgroundColor: '#6E2547',
+                backgroundColor: '#6B273A',
                 color: '#FFFFFF',
                 fontWeight: 600,
                 cursor: 'pointer',

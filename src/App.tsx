@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
-import { Menu, ShoppingBag, X } from 'lucide-react';
+import { Menu, Shield, ShoppingBag, X } from 'lucide-react';
 import { AdminDashboard } from './components/AdminDashboard.tsx';
 import { CartDrawer } from './components/CartDrawer.tsx';
 import { CheckoutModal } from './components/CheckoutModal.tsx';
@@ -359,40 +359,40 @@ export default function App() {
     catalog?.products.filter((p) => p.category !== 'CUSTOM_BASE') ?? [];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F6] text-[#241A1E]">
+    <div className="min-h-screen flex flex-col bg-[#F6E3E6] text-[#3E211D]">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 bg-[#FAF8F6]/95 backdrop-blur-sm border-b border-[#E6DDD6]">
+      <header className="sticky top-0 z-40 bg-[#5A2232]/95 backdrop-blur-sm border-b border-[#7B3D4E] shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => navigateTo('store')}
-            className="font-display text-2xl font-semibold tracking-tight text-[#241A1E] whitespace-nowrap shrink-0"
+            className="font-display text-2xl font-semibold tracking-tight text-[#FCEFF2] whitespace-nowrap shrink-0"
           >
             Whimsy Nails
           </button>
 
           {/* Zone 2: Concise single-line nav links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#6A5A60]">
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#EBD1D7]">
             <button
               type="button"
               onClick={() => navigateTo('store', 'custom-studio')}
-              className="hover:text-[#241A1E] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Custom Studio
             </button>
             <button
               type="button"
               onClick={() => navigateTo('store', 'shop-sets')}
-              className="hover:text-[#241A1E] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Shop Sets
             </button>
             <button
               type="button"
               onClick={() => navigateTo('guide')}
-              className={`hover:text-[#241A1E] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
-                page === 'guide' ? 'text-[#241A1E] underline' : ''
+              className={`hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
+                page === 'guide' ? 'text-white underline' : ''
               }`}
             >
               Size Guide
@@ -400,8 +400,8 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo('track')}
-              className={`hover:text-[#241A1E] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
-                page === 'track' ? 'text-[#241A1E] underline' : ''
+              className={`hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
+                page === 'track' ? 'text-white underline' : ''
               }`}
             >
               Track Order
@@ -409,31 +409,32 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo('account')}
-              className={`hover:text-[#241A1E] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
-                page === 'account' ? 'text-[#241A1E] underline' : ''
+              className={`hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
+                page === 'account' ? 'text-white underline' : ''
               }`}
             >
               {currentUser ? 'Wardrobe' : 'Sign In'}
             </button>
-            {currentUser?.role === 'ADMIN' && (
-              <button
-                type="button"
-                onClick={() => navigateTo('admin')}
-                className={`hover:text-[#6E2547] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
-                  page === 'admin' ? 'text-[#6E2547] font-semibold underline' : ''
-                }`}
-              >
-                Admin
-              </button>
-            )}
           </nav>
 
-          {/* Zone 3: Single Primary Action */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Top-right Actions */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => navigateTo('admin')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                page === 'admin'
+                  ? 'border-[#F2C3D0] bg-[#753044] text-white'
+                  : 'border-[#C48C9C] bg-transparent text-[#FCEFF2] hover:bg-[#753044] hover:border-[#F2C3D0]'
+              }`}
+            >
+              <Shield className="w-3.5 h-3.5" />
+              <span>Admin</span>
+            </button>
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6E2547] text-white text-xs font-semibold hover:bg-[#581C38] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#E9B0C0] text-[#3B1821] text-xs font-semibold hover:bg-[#F3C5D2] transition-colors whitespace-nowrap shrink-0"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span>Bag ({totalBagCount})</span>
@@ -442,7 +443,7 @@ export default function App() {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="md:hidden p-2 rounded-lg text-[#241A1E] hover:bg-[#F4EFEA]"
+              className="md:hidden p-2 rounded-lg text-[#FCEFF2] hover:bg-[#753044]"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -451,57 +452,55 @@ export default function App() {
 
         {/* Mobile Nav Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#E6DDD6] bg-white px-4 py-3 flex flex-col gap-2 text-sm font-medium">
+          <div className="md:hidden border-t border-[#D7B4B4] bg-[#FFF8F7] px-4 py-3 flex flex-col gap-2 text-sm font-medium">
             <button
               type="button"
               onClick={() => navigateTo('store', 'custom-studio')}
-              className="text-left py-2 text-[#241A1E]"
+              className="text-left py-2 text-[#3E211D]"
             >
               Custom Studio
             </button>
             <button
               type="button"
               onClick={() => navigateTo('store', 'shop-sets')}
-              className="text-left py-2 text-[#241A1E]"
+              className="text-left py-2 text-[#3E211D]"
             >
               Shop Sets
             </button>
             <button
               type="button"
               onClick={() => navigateTo('guide')}
-              className="text-left py-2 text-[#241A1E]"
+              className="text-left py-2 text-[#3E211D]"
             >
               Size Guide
             </button>
             <button
               type="button"
               onClick={() => navigateTo('track')}
-              className="text-left py-2 text-[#241A1E]"
+              className="text-left py-2 text-[#3E211D]"
             >
               Track Order
             </button>
             <button
               type="button"
               onClick={() => navigateTo('account')}
-              className="text-left py-2 text-[#241A1E]"
+              className="text-left py-2 text-[#3E211D]"
             >
               {currentUser ? 'Wardrobe & Saved Sizing' : 'Sign In'}
             </button>
-            {currentUser?.role === 'ADMIN' && (
-              <button
-                type="button"
-                onClick={() => navigateTo('admin')}
-                className="text-left py-2 text-[#6E2547] font-semibold"
-              >
-                Admin Hub
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => navigateTo('admin')}
+              className="text-left py-2 text-[#6B273A] font-semibold"
+            >
+              Admin Hub
+            </button>
           </div>
         )}
       </header>
 
       {bagNotice && (
-        <div className="bg-[#6E2547] text-white text-xs text-center py-2 px-4">
+        <div className="bg-[#6B273A] text-white text-xs text-center py-2 px-4">
           {bagNotice}
         </div>
       )}
@@ -513,13 +512,13 @@ export default function App() {
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 <div className="lg:col-span-5 flex flex-col justify-center space-y-6 py-4">
-                  <p className="text-xs font-medium tracking-wide text-[#6E2547] uppercase">
+                  <p className="text-xs font-medium tracking-wide text-[#6B273A] uppercase">
                     Hand-Painted Soft Gel Press-Ons · Reusable 4+ Wears
                   </p>
-                  <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold leading-[1.08] text-[#241A1E] text-balance">
+                  <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold leading-[1.08] text-[#3E211D] text-balance">
                     Salon-sculpted press-on nails, sized to every fingertip.
                   </h1>
-                  <p className="text-base text-[#6A5A60] leading-relaxed max-w-md">
+                  <p className="text-base text-[#6E4443] leading-relaxed max-w-md">
                     Pick your silhouette, length, and hand-painted finish—then choose effortless
                     Standard sizing or your exact 10-finger millimeter measurements.
                   </p>
@@ -527,14 +526,14 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigateTo('store', 'custom-studio')}
-                      className="px-6 py-3.5 rounded-xl bg-[#6E2547] text-white text-sm font-semibold hover:bg-[#581C38] transition-colors whitespace-nowrap"
+                      className="px-6 py-3.5 rounded-xl bg-[#6B273A] text-white text-sm font-semibold hover:bg-[#4B1927] transition-colors whitespace-nowrap"
                     >
                       Customize Your Set
                     </button>
                     <button
                       type="button"
                       onClick={() => navigateTo('guide')}
-                      className="px-5 py-3.5 rounded-xl border border-[#D7CBC2] text-sm font-medium text-[#241A1E] hover:border-[#6E2547] transition-colors whitespace-nowrap"
+                      className="px-5 py-3.5 rounded-xl border border-[#BD8F8E] text-sm font-medium text-[#3E211D] hover:border-[#6B273A] transition-colors whitespace-nowrap"
                     >
                       2-Minute Size Guide
                     </button>
@@ -553,7 +552,7 @@ export default function App() {
                           setLength(item.length);
                           navigateTo('store', 'custom-studio');
                         }}
-                        className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#E6DDD6] bg-[#F4EFEA] text-left focus-visible:outline-2 focus-visible:outline-[#6E2547]"
+                        className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#D7B4B4] bg-[#EDD0D8] text-left focus-visible:outline-2 focus-visible:outline-[#6B273A]"
                       >
                         {!broken ? (
                           <img
@@ -566,7 +565,7 @@ export default function App() {
                             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                           />
                         ) : (
-                          <div className="w-full h-full bg-gradient-to-br from-[#F4E6EA] to-[#EBD8DF]" />
+                          <div className="w-full h-full bg-gradient-to-br from-[#F0CED8] to-[#CFA1AE]" />
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-3.5 sm:p-4">
                           <span className="text-xs sm:text-sm font-semibold text-white leading-tight">
@@ -583,17 +582,17 @@ export default function App() {
 
             {/* Section 2: Custom Press-On Nail Builder */}
             {catalogLoading ? (
-              <div className="max-w-7xl mx-auto px-4 py-16 text-center text-sm text-[#6A5A60]">
+              <div className="max-w-7xl mx-auto px-4 py-16 text-center text-sm text-[#6E4443]">
                 Loading Whimsy Nails studio builder...
               </div>
             ) : catalogError ? (
               <div className="max-w-3xl mx-auto px-4 py-12">
-                <div className="bg-white border border-[#E7B6C0] rounded-2xl p-6 text-center space-y-3">
+                <div className="bg-[#FFF8F7] border border-[#E7B6C0] rounded-2xl p-6 text-center space-y-3">
                   <p className="text-sm text-[#9E1B32]">{catalogError}</p>
                   <button
                     type="button"
                     onClick={fetchCatalog}
-                    className="px-4 py-2 rounded-xl bg-[#6E2547] text-white text-xs font-semibold"
+                    className="px-4 py-2 rounded-xl bg-[#6B273A] text-white text-xs font-semibold"
                   >
                     Retry Loading Catalog
                   </button>
@@ -636,17 +635,17 @@ export default function App() {
 
             {/* Section 3: Ready-to-Wear & Prep Collection */}
             {shopProducts.length > 0 && (
-              <section id="shop-sets" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-[#E6DDD6]">
+              <section id="shop-sets" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-[#D7B4B4]">
                 <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
                   <div>
-                    <p className="text-xs font-medium tracking-wide text-[#6E2547] uppercase">
+                    <p className="text-xs font-medium tracking-wide text-[#6B273A] uppercase">
                       02. Ready-to-Ship Editions
                     </p>
-                    <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#241A1E] mt-1">
+                    <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#3E211D] mt-1">
                       Curated 20-tip sets & studio prep kits
                     </h2>
                   </div>
-                  <p className="text-sm text-[#6A5A60]">
+                  <p className="text-sm text-[#6E4443]">
                     Pre-sized for effortless gifting or immediate weekend wear.
                   </p>
                 </div>
@@ -657,10 +656,10 @@ export default function App() {
                     return (
                       <article
                         key={product.id}
-                        className="bg-white border border-[#E6DDD6] rounded-2xl overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
+                        className="bg-[#FFF8F7] border border-[#D7B4B4] rounded-2xl overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
                       >
                         <div>
-                          <div className="aspect-[4/3] bg-[#F4EFEA] overflow-hidden">
+                          <div className="aspect-[4/3] bg-[#EDD0D8] overflow-hidden">
                             {product.imageUrl && !imgFailed ? (
                               <img
                                 src={product.imageUrl}
@@ -672,34 +671,34 @@ export default function App() {
                                 className="w-full h-full object-cover"
                               />
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#F4E6EA] to-[#EAD8DF] p-6 text-center">
-                                <span className="font-display text-2xl text-[#6E2547]">
+                              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#F0CED8] to-[#CFA1AE] p-6 text-center">
+                                <span className="font-display text-2xl text-[#6B273A]">
                                   {product.name}
                                 </span>
                               </div>
                             )}
                           </div>
                           <div className="p-5 space-y-2">
-                            <div className="text-xs text-[#6A5A60]">
+                            <div className="text-xs text-[#6E4443]">
                               {product.category === 'PREP_KIT' ? 'Care Essential' : '20-Tip Ready Set'}{' '}
                               · {product.stockQty > 0 ? 'In Stock' : 'Sold Out'}
                             </div>
-                            <h3 className="text-base font-semibold text-[#241A1E]">{product.name}</h3>
-                            <p className="text-xs text-[#6A5A60] leading-relaxed line-clamp-2">
+                            <h3 className="text-base font-semibold text-[#3E211D]">{product.name}</h3>
+                            <p className="text-xs text-[#6E4443] leading-relaxed line-clamp-2">
                               {product.description}
                             </p>
                           </div>
                         </div>
 
                         <div className="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
-                          <span className="font-mono-tabular text-base font-semibold text-[#241A1E]">
+                          <span className="font-mono-tabular text-base font-semibold text-[#3E211D]">
                             ₹{product.basePriceInr.toLocaleString('en-IN')}
                           </span>
                           <button
                             type="button"
                             disabled={product.stockQty <= 0}
                             onClick={() => handleAddReadyProduct(product)}
-                            className="px-4 py-2 rounded-xl bg-[#6E2547] text-white text-xs font-semibold hover:bg-[#581C38] disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
+                            className="px-4 py-2 rounded-xl bg-[#6B273A] text-white text-xs font-semibold hover:bg-[#4B1927] disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
                           >
                             {product.stockQty > 0 ? 'Add to Bag' : 'Out of Stock'}
                           </button>
@@ -712,11 +711,11 @@ export default function App() {
             )}
 
             {/* Section 4: Craftsmanship & Prep Kit */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-[#E6DDD6]">
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-[#D7B4B4]">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 <div className="lg:col-span-6">
                   {!prepImgBroken ? (
-                    <div className="h-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#E6DDD6] bg-[#F4EFEA]">
+                    <div className="h-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#D7B4B4] bg-[#EDD0D8]">
                       <img
                         src={PREP_IMAGE}
                         alt="Whimsy Nails included manicure prep kit with file, adhesive tabs, glue, and storage pouch"
@@ -726,40 +725,40 @@ export default function App() {
                       />
                     </div>
                   ) : (
-                    <div className="h-full min-h-[260px] rounded-2xl border border-[#E6DDD6] bg-[#F4EFEA]" />
+                    <div className="h-full min-h-[260px] rounded-2xl border border-[#D7B4B4] bg-[#EDD0D8]" />
                   )}
                 </div>
 
-                <div className="lg:col-span-6 flex flex-col justify-center space-y-5 bg-white border border-[#E6DDD6] rounded-2xl p-8">
-                  <p className="text-xs font-medium tracking-wide text-[#6E2547] uppercase">
+                <div className="lg:col-span-6 flex flex-col justify-center space-y-5 bg-[#FFF8F7] border border-[#D7B4B4] rounded-2xl p-8">
+                  <p className="text-xs font-medium tracking-wide text-[#6B273A] uppercase">
                     03. Included With Every Set
                   </p>
-                  <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#241A1E] text-balance">
+                  <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#3E211D] text-balance">
                     Zero nail damage, 14-day salon hold, and effortless removal
                   </h2>
-                  <p className="text-sm text-[#6A5A60] leading-relaxed">
+                  <p className="text-sm text-[#6E4443] leading-relaxed">
                     Every Whimsy Nails box arrives with two adhesive choices: gentle 48-hour gel
                     tabs for weekend events or breathable brush-on glue for two-week wear. Soak in
                     warm soapy water and cuticle oil to remove cleanly and reuse your set again.
                   </p>
-                  <div className="grid grid-cols-3 gap-4 pt-2 border-t border-[#E6DDD6] text-xs">
+                  <div className="grid grid-cols-3 gap-4 pt-2 border-t border-[#D7B4B4] text-xs">
                     <div>
-                      <div className="font-mono-tabular text-lg font-semibold text-[#241A1E]">
+                      <div className="font-mono-tabular text-lg font-semibold text-[#3E211D]">
                         4+ Wears
                       </div>
-                      <div className="text-[#6A5A60]">Reusable soft gel</div>
+                      <div className="text-[#6E4443]">Reusable soft gel</div>
                     </div>
                     <div>
-                      <div className="font-mono-tabular text-lg font-semibold text-[#241A1E]">
+                      <div className="font-mono-tabular text-lg font-semibold text-[#3E211D]">
                         0.5 mm
                       </div>
-                      <div className="text-[#6A5A60]">Sizing precision</div>
+                      <div className="text-[#6E4443]">Sizing precision</div>
                     </div>
                     <div>
-                      <div className="font-mono-tabular text-lg font-semibold text-[#241A1E]">
+                      <div className="font-mono-tabular text-lg font-semibold text-[#3E211D]">
                         10 Min
                       </div>
-                      <div className="text-[#6A5A60]">At-home application</div>
+                      <div className="text-[#6E4443]">At-home application</div>
                     </div>
                   </div>
                 </div>
@@ -812,26 +811,26 @@ export default function App() {
 
         {page === 'admin' && (
           authLoading ? (
-            <div className="max-w-3xl mx-auto px-4 py-16 text-center text-sm text-[#6A5A60]">
+            <div className="max-w-3xl mx-auto px-4 py-16 text-center text-sm text-[#6E4443]">
               Verifying administrator session...
             </div>
           ) : !currentUser ? (
             <section className="max-w-lg mx-auto px-4 py-16">
-              <div className="bg-white border border-[#E6DDD6] rounded-2xl p-8 text-center space-y-5">
-                <p className="text-xs font-medium tracking-wide text-[#6E2547] uppercase">
+              <div className="bg-[#FFF8F7] border border-[#D7B4B4] rounded-2xl p-8 text-center space-y-5">
+                <p className="text-xs font-medium tracking-wide text-[#6B273A] uppercase">
                   Whimsy Atelier Operations
                 </p>
-                <h1 className="font-display text-3xl font-semibold text-[#241A1E]">
+                <h1 className="font-display text-3xl font-semibold text-[#3E211D]">
                   Admin Sign-In Required
                 </h1>
-                <p className="text-sm text-[#6A5A60]">
+                <p className="text-sm text-[#6E4443]">
                   Sign in with your administrator Google account to access orders, products,
                   designs, inventory, customers, and coupons.
                 </p>
                 <button
                   type="button"
                   onClick={handleSignIn}
-                  className="px-6 py-3 rounded-xl bg-[#6E2547] text-white text-sm font-semibold hover:bg-[#581C38] transition-colors"
+                  className="px-6 py-3 rounded-xl bg-[#6B273A] text-white text-sm font-semibold hover:bg-[#4B1927] transition-colors"
                 >
                   Sign In with Google
                 </button>
@@ -839,18 +838,18 @@ export default function App() {
             </section>
           ) : currentUser.role !== 'ADMIN' ? (
             <section className="max-w-lg mx-auto px-4 py-16">
-              <div className="bg-white border border-[#E7B6C0] rounded-2xl p-8 text-center space-y-4">
-                <h1 className="font-display text-3xl font-semibold text-[#241A1E]">
+              <div className="bg-[#FFF8F7] border border-[#E7B6C0] rounded-2xl p-8 text-center space-y-4">
+                <h1 className="font-display text-3xl font-semibold text-[#3E211D]">
                   Administrator Access Restricted
                 </h1>
-                <p className="text-sm text-[#6A5A60]">
+                <p className="text-sm text-[#6E4443]">
                   Signed in as {currentUser.email}. Only authorized administrator accounts can open
                   the operations dashboard.
                 </p>
                 <button
                   type="button"
                   onClick={() => navigateTo('store')}
-                  className="px-5 py-2.5 rounded-xl border border-[#D7CBC2] text-xs font-semibold hover:border-[#6E2547]"
+                  className="px-5 py-2.5 rounded-xl border border-[#BD8F8E] text-xs font-semibold hover:border-[#6B273A]"
                 >
                   Return to Storefront
                 </button>
@@ -862,23 +861,23 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-[#E6DDD6] bg-white mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-wrap items-center justify-between gap-6 text-xs text-[#6A5A60]">
+      <footer className="border-t border-[#6D3B40] bg-[#492327] mt-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-wrap items-center justify-between gap-6 text-xs text-[#EED6DB]">
           <div className="space-y-1">
-            <div className="font-display text-xl font-semibold text-[#241A1E]">Whimsy Nails</div>
+            <div className="font-display text-xl font-semibold text-[#FFF5F6]">Whimsy Nails</div>
             <p>Hand-sculpted press-on nail studio · Promo codes: WHIMSY15 · FIRSTSET200</p>
           </div>
           <div className="flex flex-wrap items-center gap-6">
-            <button type="button" onClick={() => navigateTo('store', 'custom-studio')} className="hover:text-[#241A1E]">
+            <button type="button" onClick={() => navigateTo('store', 'custom-studio')} className="hover:text-white">
               Custom Studio
             </button>
-            <button type="button" onClick={() => navigateTo('guide')} className="hover:text-[#241A1E]">
+            <button type="button" onClick={() => navigateTo('guide')} className="hover:text-white">
               Size Guide
             </button>
-            <button type="button" onClick={() => navigateTo('track')} className="hover:text-[#241A1E]">
+            <button type="button" onClick={() => navigateTo('track')} className="hover:text-white">
               Track Order
             </button>
-            <button type="button" onClick={() => navigateTo('account')} className="hover:text-[#241A1E]">
+            <button type="button" onClick={() => navigateTo('account')} className="hover:text-white">
               Wardrobe
             </button>
           </div>

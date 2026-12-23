@@ -60,25 +60,25 @@ export function NailPreviewStage({
   const lengthMultiplier = LENGTH_SCALE[length];
 
   return (
-    <div className="bg-white border border-[#E6DDD6] rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
+    <div className="bg-[#FFF8F7] border border-[#D7B4B4] rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-medium tracking-wide text-[#6A5A60] uppercase">
+          <p className="text-xs font-medium tracking-wide text-[#6E4443] uppercase">
             Live Nail Studio Preview
           </p>
-          <h3 className="font-display text-2xl font-semibold text-[#241A1E] mt-0.5">
+          <h3 className="font-display text-2xl font-semibold text-[#3E211D] mt-0.5">
             {design.name}
           </h3>
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-[#F4EFEA] rounded-lg">
+        <div className="flex items-center gap-1 p-1 bg-[#EDD0D8] rounded-lg">
           <button
             type="button"
             onClick={() => setViewMode('interactive')}
             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
               viewMode === 'interactive'
-                ? 'bg-white text-[#241A1E] shadow-xs'
-                : 'text-[#6A5A60] hover:text-[#241A1E]'
+                ? 'bg-[#FFF8F7] text-[#3E211D] shadow-xs'
+                : 'text-[#6E4443] hover:text-[#3E211D]'
             }`}
           >
             Shape & Fit
@@ -92,8 +92,8 @@ export function NailPreviewStage({
               }}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 viewMode === 'photo'
-                  ? 'bg-white text-[#241A1E] shadow-xs'
-                  : 'text-[#6A5A60] hover:text-[#241A1E]'
+                  ? 'bg-[#FFF8F7] text-[#3E211D] shadow-xs'
+                  : 'text-[#6E4443] hover:text-[#3E211D]'
               }`}
             >
               Studio Photo
@@ -103,7 +103,7 @@ export function NailPreviewStage({
       </div>
 
       {viewMode === 'photo' && design.imageUrl && !imageError ? (
-        <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F4EFEA] border border-[#E6DDD6]">
+        <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#EDD0D8] border border-[#D7B4B4]">
           <img
             src={design.imageUrl}
             alt={`${design.name} press-on nail set studio photo`}
@@ -113,17 +113,17 @@ export function NailPreviewStage({
           />
         </div>
       ) : (
-        <div className="relative rounded-xl bg-gradient-to-b from-[#FAF6F3] to-[#F3ECE6] border border-[#E6DDD6] px-4 py-8 sm:px-6 sm:py-10 flex flex-col items-center justify-between gap-6">
-          <div className="flex items-center justify-between w-full text-xs text-[#6A5A60]">
+        <div className="relative rounded-xl bg-gradient-to-b from-[#F8E6E8] to-[#E6C7C6] border border-[#D7B4B4] px-4 py-8 sm:px-6 sm:py-10 flex flex-col items-center justify-between gap-6">
+          <div className="flex items-center justify-between w-full text-xs text-[#6E4443]">
             <span>
               {shape} · {length} ({sizingLabel})
             </span>
-            <div className="flex items-center gap-1 bg-white/80 p-0.5 rounded-md border border-[#E6DDD6]">
+            <div className="flex items-center gap-1 bg-[#FFF8F7]/80 p-0.5 rounded-md border border-[#D7B4B4]">
               <button
                 type="button"
                 onClick={() => setActiveHand('left')}
                 className={`px-2.5 py-1 rounded text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  activeHand === 'left' ? 'bg-[#6E2547] text-white' : 'text-[#6A5A60]'
+                  activeHand === 'left' ? 'bg-[#6B273A] text-white' : 'text-[#6E4443]'
                 }`}
               >
                 Left Hand
@@ -132,7 +132,7 @@ export function NailPreviewStage({
                 type="button"
                 onClick={() => setActiveHand('right')}
                 className={`px-2.5 py-1 rounded text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  activeHand === 'right' ? 'bg-[#6E2547] text-white' : 'text-[#6A5A60]'
+                  activeHand === 'right' ? 'bg-[#6B273A] text-white' : 'text-[#6E4443]'
                 }`}
               >
                 Right Hand
@@ -315,15 +315,15 @@ export function NailPreviewStage({
 
                   {/* Finger label & width */}
                   <div className="text-center">
-                    <div className="text-xs font-medium text-[#241A1E]">{label}</div>
-                    <div className="font-mono-tabular text-[11px] text-[#6A5A60]">{mm} mm</div>
+                    <div className="text-xs font-medium text-[#3E211D]">{label}</div>
+                    <div className="font-mono-tabular text-[11px] text-[#6E4443]">{mm} mm</div>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          <div className="w-full pt-4 border-t border-[#E6DDD6] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6A5A60]">
+          <div className="w-full pt-4 border-t border-[#D7B4B4] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E4443]">
             <span>Finish: {design.finish}</span>
             <span>Includes 10 custom tips + prep kit</span>
           </div>

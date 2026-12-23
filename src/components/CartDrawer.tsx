@@ -92,12 +92,12 @@ export function CartDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-[2px]">
-      <div className="w-full max-w-md bg-[#FAF8F6] h-full flex flex-col border-l border-[#E6DDD6] shadow-2xl">
+      <div className="w-full max-w-md bg-[#F6E3E6] h-full flex flex-col border-l border-[#D7B4B4] shadow-2xl">
         {/* Header */}
-        <div className="px-6 py-5 bg-white border-b border-[#E6DDD6] flex items-center justify-between">
+        <div className="px-6 py-5 bg-[#FFF8F7] border-b border-[#D7B4B4] flex items-center justify-between">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-[#241A1E]">Your Atelier Bag</h2>
-            <p className="text-xs text-[#6A5A60]">
+            <h2 className="font-display text-2xl font-semibold text-[#3E211D]">Your Atelier Bag</h2>
+            <p className="text-xs text-[#6E4443]">
               {items.reduce((acc, i) => acc + i.quantity, 0)} item(s) · Server-verified pricing
             </p>
           </div>
@@ -105,7 +105,7 @@ export function CartDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close bag"
-            className="p-2 rounded-lg text-[#6A5A60] hover:text-[#241A1E] hover:bg-[#F4EFEA]"
+            className="p-2 rounded-lg text-[#6E4443] hover:text-[#3E211D] hover:bg-[#EDD0D8]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -113,7 +113,7 @@ export function CartDrawer({
 
         {/* Free shipping progress */}
         {items.length > 0 && (
-          <div className="px-6 py-2.5 bg-[#F4EFEA] border-b border-[#E6DDD6] text-xs text-[#241A1E]">
+          <div className="px-6 py-2.5 bg-[#EDD0D8] border-b border-[#D7B4B4] text-xs text-[#3E211D]">
             {freeShipRemaining === 0 ? (
               <span>You unlocked complimentary express atelier shipping.</span>
             ) : (
@@ -129,11 +129,11 @@ export function CartDrawer({
         <div className="flex-1 overflow-y-auto p-6 space-y-4">
           {items.length === 0 ? (
             <div className="py-16 text-center space-y-3">
-              <ShoppingBag className="w-10 h-10 text-[#C9B9B0] mx-auto" />
-              <h3 className="font-display text-2xl font-semibold text-[#241A1E]">
+              <ShoppingBag className="w-10 h-10 text-[#9E6C6C] mx-auto" />
+              <h3 className="font-display text-2xl font-semibold text-[#3E211D]">
                 Your bag is empty
               </h3>
-              <p className="text-sm text-[#6A5A60] max-w-xs mx-auto">
+              <p className="text-sm text-[#6E4443] max-w-xs mx-auto">
                 Customize a bespoke 10-nail set in our studio or explore ready-to-wear favorites.
               </p>
             </div>
@@ -144,7 +144,7 @@ export function CartDrawer({
               return (
                 <div
                   key={item.localId}
-                  className="bg-white border border-[#E6DDD6] rounded-xl p-4 space-y-3"
+                  className="bg-[#FFF8F7] border border-[#D7B4B4] rounded-xl p-4 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3 min-w-0">
@@ -157,11 +157,11 @@ export function CartDrawer({
                         />
                       )}
                       <div className="min-w-0">
-                        <h4 className="text-sm font-semibold text-[#241A1E] truncate">
+                        <h4 className="text-sm font-semibold text-[#3E211D] truncate">
                           {item.designName ? `${item.designName} Press-On Set` : item.productName}
                         </h4>
                         {item.shape && item.length && (
-                          <p className="text-xs text-[#6A5A60] mt-0.5">
+                          <p className="text-xs text-[#6E4443] mt-0.5">
                             {item.shape} · {item.length} ·{' '}
                             {item.sizingMode === 'STANDARD'
                               ? `Size ${item.standardSize}`
@@ -174,18 +174,18 @@ export function CartDrawer({
                       type="button"
                       onClick={() => onRemoveItem(item.localId)}
                       aria-label="Remove item"
-                      className="text-[#8C7A80] hover:text-[#9E1B32] p-1"
+                      className="text-[#87585A] hover:text-[#9E1B32] p-1"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-[#F4EFEA]">
-                    <div className="inline-flex items-center border border-[#D7CBC2] rounded-lg bg-[#FAF8F6]">
+                  <div className="flex items-center justify-between pt-2 border-t border-[#EDD0D8]">
+                    <div className="inline-flex items-center border border-[#BD8F8E] rounded-lg bg-[#F6E3E6]">
                       <button
                         type="button"
                         onClick={() => onUpdateQty(item.localId, -1)}
-                        className="p-1.5 text-[#241A1E] hover:bg-white rounded-l-lg"
+                        className="p-1.5 text-[#3E211D] hover:bg-[#FFF8F7] rounded-l-lg"
                         aria-label="Decrease quantity"
                       >
                         <Minus className="w-3.5 h-3.5" />
@@ -196,13 +196,13 @@ export function CartDrawer({
                       <button
                         type="button"
                         onClick={() => onUpdateQty(item.localId, 1)}
-                        className="p-1.5 text-[#241A1E] hover:bg-white rounded-r-lg"
+                        className="p-1.5 text-[#3E211D] hover:bg-[#FFF8F7] rounded-r-lg"
                         aria-label="Increase quantity"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <span className="font-mono-tabular text-sm font-semibold text-[#241A1E]">
+                    <span className="font-mono-tabular text-sm font-semibold text-[#3E211D]">
                       ₹{(unitPrice * item.quantity).toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -214,7 +214,7 @@ export function CartDrawer({
 
         {/* Footer Totals & Checkout */}
         {items.length > 0 && (
-          <div className="p-6 bg-white border-t border-[#E6DDD6] space-y-4">
+          <div className="p-6 bg-[#FFF8F7] border-t border-[#D7B4B4] space-y-4">
             {/* Promo Code Form */}
             <form
               onSubmit={(e) => {
@@ -224,25 +224,25 @@ export function CartDrawer({
               className="flex gap-2"
             >
               <div className="relative flex-1">
-                <Tag className="w-3.5 h-3.5 text-[#8C7A80] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Tag className="w-3.5 h-3.5 text-[#87585A] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value)}
                   placeholder="Promo code (e.g. WHIMSY15)"
-                  className="w-full pl-8 pr-3 py-2 text-xs border border-[#D7CBC2] rounded-lg focus:outline-none focus:border-[#6E2547] uppercase font-mono-tabular"
+                  className="w-full pl-8 pr-3 py-2 text-xs border border-[#BD8F8E] rounded-lg focus:outline-none focus:border-[#6B273A] uppercase font-mono-tabular"
                 />
               </div>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-semibold rounded-lg border border-[#D7CBC2] hover:border-[#6E2547] hover:text-[#6E2547] transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2 text-xs font-semibold rounded-lg border border-[#BD8F8E] hover:border-[#6B273A] hover:text-[#6B273A] transition-colors whitespace-nowrap shrink-0"
               >
                 Apply
               </button>
             </form>
 
             {promos.length > 0 && !quote?.appliedCoupon && (
-              <div className="flex flex-wrap gap-2 text-[11px] text-[#6A5A60]">
+              <div className="flex flex-wrap gap-2 text-[11px] text-[#6E4443]">
                 <span>Available:</span>
                 {promos.slice(0, 3).map((p) => (
                   <button
@@ -252,7 +252,7 @@ export function CartDrawer({
                       setCouponInput(p.code);
                       onChangeCouponCode(p.code);
                     }}
-                    className="font-mono-tabular text-[#6E2547] hover:underline"
+                    className="font-mono-tabular text-[#6B273A] hover:underline"
                   >
                     {p.code}
                   </button>
@@ -283,10 +283,10 @@ export function CartDrawer({
 
             {quoteError && <p className="text-xs text-[#9E1B32]">{quoteError}</p>}
 
-            <div className="space-y-1.5 text-sm border-t border-[#E6DDD6] pt-3">
-              <div className="flex justify-between text-[#6A5A60]">
+            <div className="space-y-1.5 text-sm border-t border-[#D7B4B4] pt-3">
+              <div className="flex justify-between text-[#6E4443]">
                 <span>Subtotal</span>
-                <span className="font-mono-tabular text-[#241A1E]">
+                <span className="font-mono-tabular text-[#3E211D]">
                   ₹{(quote?.subtotalInr ?? subtotal).toLocaleString('en-IN')}
                 </span>
               </div>
@@ -298,13 +298,13 @@ export function CartDrawer({
                   </span>
                 </div>
               )}
-              <div className="flex justify-between text-[#6A5A60]">
+              <div className="flex justify-between text-[#6E4443]">
                 <span>Atelier Shipping</span>
-                <span className="font-mono-tabular text-[#241A1E]">
+                <span className="font-mono-tabular text-[#3E211D]">
                   {quote?.shippingInr === 0 ? 'FREE' : `₹${quote?.shippingInr ?? 99}`}
                 </span>
               </div>
-              <div className="flex justify-between text-base font-semibold text-[#241A1E] pt-1.5 border-t border-[#E6DDD6]">
+              <div className="flex justify-between text-base font-semibold text-[#3E211D] pt-1.5 border-t border-[#D7B4B4]">
                 <span>Total</span>
                 <span className="font-mono-tabular">
                   {loadingQuote
@@ -318,7 +318,7 @@ export function CartDrawer({
               type="button"
               disabled={loadingQuote || !quote}
               onClick={() => quote && onProceedToCheckout(quote)}
-              className="w-full py-3 rounded-xl bg-[#6E2547] text-white text-sm font-semibold hover:bg-[#581C38] disabled:opacity-50 transition-colors"
+              className="w-full py-3 rounded-xl bg-[#6B273A] text-white text-sm font-semibold hover:bg-[#4B1927] disabled:opacity-50 transition-colors"
             >
               Proceed to Checkout
             </button>
